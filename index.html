@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#21152a">
-  <meta name="description" content="A little birthday surprise, made just for you.">
-  <title>শুভ জন্মদিন! — A Birthday Surprise</title>
+  <meta name="theme-color" content="#0d1b2c">
+  <meta name="description" content="তোমার জন্য ভালোবাসায় ভরা একটি জন্মদিনের চমক।">
+  <title>শুভ জন্মদিন! — তোমার জন্য জন্মদিনের চমক</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
-      --plum: #21152a;
-      --plum-light: #33213b;
-      --rose: #f3b8c5;
-      --rose-bright: #ffd1d9;
-      --cream: #fff3e7;
-      --muted: #d9cbd9;
-      --glass: rgba(255, 247, 247, 0.075);
-      --glass-border: rgba(255, 233, 239, 0.17);
+      --plum: #0d1b2c;
+      --plum-light: #1d3552;
+      --rose: #7dc8ff;
+      --rose-bright: #bfe7ff;
+      --cream: #f4f8fc;
+      --muted: #c7d7e8;
+      --glass: rgba(227, 242, 255, 0.075);
+      --glass-border: rgba(205, 230, 255, 0.18);
       --font-bn: "Hind Siliguri", sans-serif;
-      --font-en: "Poppins", sans-serif;
-      --font-display: "Playfair Display", serif;
+      --font-en: var(--font-bn);
+      --font-display: var(--font-bn);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -36,9 +36,9 @@
       overflow-x: hidden;
       color: var(--cream);
       background:
-        radial-gradient(ellipse at 12% 9%, rgba(128, 69, 111, 0.25), transparent 34rem),
-        radial-gradient(ellipse at 92% 78%, rgba(108, 55, 87, 0.22), transparent 32rem),
-        linear-gradient(145deg, #1d1425 0%, #27182d 52%, #1c1425 100%);
+        radial-gradient(ellipse at 12% 9%, rgba(39, 139, 194, 0.3), transparent 34rem),
+        radial-gradient(ellipse at 92% 78%, rgba(68, 104, 183, 0.24), transparent 32rem),
+        linear-gradient(145deg, #0b1728 0%, #112946 52%, #0b182b 100%);
       font-family: var(--font-en);
     }
 
@@ -54,8 +54,8 @@
       opacity: 0.16;
     }
 
-    body::before { top: -12rem; left: -10rem; background: #e48ba9; }
-    body::after { right: -12rem; bottom: -11rem; background: #9e6da6; }
+    body::before { top: -12rem; left: -10rem; background: #68c5ff; }
+    body::after { right: -12rem; bottom: -11rem; background: #8daeff; }
 
     button { font: inherit; }
 
@@ -67,12 +67,31 @@
       pointer-events: none;
     }
 
+    .ambient-photo {
+      position: absolute;
+      width: clamp(150px, 19vw, 270px);
+      aspect-ratio: 4 / 5;
+      border: 1px solid rgba(205, 230, 255, 0.28);
+      border-radius: 20px;
+      object-fit: cover;
+      opacity: 0.23;
+      filter: blur(1.8px) saturate(0.82) brightness(0.82);
+      box-shadow: 0 18px 48px rgba(3, 10, 20, 0.34);
+    }
+
+    .ambient-photo-1 { top: 3%; left: -5%; transform: rotate(-9deg); }
+    .ambient-photo-2 { top: 15%; right: -6%; transform: rotate(8deg); }
+    .ambient-photo-3 { top: 38%; left: -7%; transform: rotate(7deg); }
+    .ambient-photo-4 { top: 54%; right: -7%; transform: rotate(-8deg); }
+    .ambient-photo-5 { bottom: 11%; left: 7%; transform: rotate(-7deg); }
+    .ambient-photo-6 { right: 8%; bottom: 1%; transform: rotate(9deg); }
+
     .floaty {
       position: absolute;
       bottom: -3rem;
-      color: rgba(255, 202, 217, 0.45);
+      color: rgba(187, 225, 255, 0.48);
       animation: drift-up linear infinite;
-      text-shadow: 0 0 16px rgba(248, 177, 201, 0.45);
+      text-shadow: 0 0 16px rgba(108, 192, 255, 0.48);
       user-select: none;
     }
 
@@ -109,7 +128,7 @@
     .topline::before, .topline::after {
       width: 34px;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 205, 217, 0.65));
+      background: linear-gradient(90deg, transparent, rgba(165, 218, 255, 0.7));
       content: "";
     }
 
@@ -164,7 +183,7 @@
 
     .countdown-screen h1 span {
       color: var(--rose-bright);
-      text-shadow: 0 0 27px rgba(251, 170, 197, 0.28);
+      text-shadow: 0 0 27px rgba(105, 193, 255, 0.32);
     }
 
     .bn-copy {
@@ -194,10 +213,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(255, 226, 235, 0.17);
+      border: 1px solid rgba(195, 225, 255, 0.2);
       border-radius: 18px;
       background: linear-gradient(145deg, rgba(255,255,255,0.105), rgba(255,255,255,0.035));
-      box-shadow: 0 12px 35px rgba(10, 4, 17, 0.15), inset 0 1px 0 rgba(255,255,255,0.06);
+      box-shadow: 0 12px 35px rgba(3, 10, 20, 0.2), inset 0 1px 0 rgba(255,255,255,0.07);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
@@ -207,13 +226,13 @@
       font-family: var(--font-display);
       font-size: clamp(1.8rem, 7vw, 2.75rem);
       line-height: 1;
-      text-shadow: 0 0 20px rgba(248, 174, 197, 0.32);
+      text-shadow: 0 0 20px rgba(113, 197, 255, 0.38);
       font-variant-numeric: tabular-nums;
     }
 
     .time-label {
       margin-top: 9px;
-      color: rgba(255, 240, 240, 0.68);
+      color: rgba(232, 244, 255, 0.72);
       font-size: 0.58rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -221,7 +240,7 @@
 
     .countdown-foot {
       margin: 28px 0 0;
-      color: rgba(255, 233, 237, 0.58);
+      color: rgba(219, 237, 255, 0.62);
       font-family: var(--font-display);
       font-size: 0.96rem;
       font-style: italic;
@@ -247,7 +266,7 @@
       font-weight: 600;
       letter-spacing: 0;
       line-height: 1.25;
-      text-shadow: 0 0 35px rgba(245, 163, 194, 0.25);
+      text-shadow: 0 0 35px rgba(105, 193, 255, 0.32);
     }
 
     .birthday-note {
@@ -262,17 +281,17 @@
       width: min(100%, 590px);
       margin: 0 auto;
       overflow: hidden;
-      border: 1px solid rgba(255, 226, 235, 0.22);
+      border: 1px solid rgba(195, 225, 255, 0.23);
       border-radius: 22px;
-      background: #100d14;
-      box-shadow: 0 22px 65px rgba(5, 3, 10, 0.4), 0 0 34px rgba(243, 184, 197, 0.1);
+      background: #091321;
+      box-shadow: 0 22px 65px rgba(3, 8, 18, 0.42), 0 0 34px rgba(104, 190, 255, 0.16);
     }
 
     .video-frame video {
       display: block;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #100d14;
+      background: #091321;
       object-fit: cover;
     }
 
@@ -305,8 +324,8 @@
       padding-left: 4px;
       border: 1px solid rgba(255,255,255,0.75);
       border-radius: 50%;
-      background: rgba(244, 179, 201, 0.23);
-      box-shadow: 0 0 28px rgba(255, 189, 210, 0.28);
+      background: rgba(116, 196, 255, 0.25);
+      box-shadow: 0 0 28px rgba(153, 216, 255, 0.32);
       font-size: 1.25rem;
     }
 
@@ -319,7 +338,7 @@
     .video-status {
       min-height: 1.5em;
       margin: 8px 0 0;
-      color: rgba(255, 233, 237, 0.7);
+      color: rgba(220, 237, 255, 0.76);
       font-family: var(--font-bn);
       font-size: 0.85rem;
     }
@@ -348,7 +367,7 @@
 
     .part-pill, .video-step, .gallery-step {
       flex: 0 0 auto;
-      border: 1px solid rgba(255, 226, 235, 0.23);
+      border: 1px solid rgba(195, 225, 255, 0.23);
       color: rgba(255, 243, 231, 0.8);
       background: rgba(255, 247, 247, 0.07);
       cursor: pointer;
@@ -364,8 +383,8 @@
     }
 
     .part-pill.is-active {
-      border-color: rgba(255, 209, 217, 0.7);
-      color: #351e30;
+      border-color: rgba(148, 212, 255, 0.8);
+      color: #102640;
       background: var(--rose-bright);
     }
 
@@ -380,8 +399,8 @@
     }
 
     .part-pill:hover, .video-step:hover:not(:disabled), .gallery-step:hover:not(:disabled) {
-      border-color: rgba(255, 209, 217, 0.65);
-      background: rgba(255, 209, 217, 0.18);
+      border-color: rgba(148, 212, 255, 0.72);
+      background: rgba(125, 200, 255, 0.18);
     }
 
     .video-step:disabled, .gallery-step:disabled {
@@ -413,11 +432,11 @@
       gap: 9px;
       margin: 20px auto 0;
       padding: 12px 24px;
-      border: 1px solid rgba(255, 220, 230, 0.48);
+      border: 1px solid rgba(172, 221, 255, 0.64);
       border-radius: 999px;
-      color: #311d30;
-      background: linear-gradient(135deg, #ffd8dc, #f1b6c8);
-      box-shadow: 0 0 25px rgba(239, 163, 188, 0.25), 0 9px 24px rgba(11, 5, 15, 0.23);
+      color: #102640;
+      background: linear-gradient(135deg, #d8f1ff, #91d0ff);
+      box-shadow: 0 0 25px rgba(114, 195, 255, 0.3), 0 9px 24px rgba(4, 11, 22, 0.28);
       cursor: pointer;
       font-family: var(--font-bn);
       font-size: 1rem;
@@ -428,11 +447,11 @@
 
     .memory-trigger:hover {
       transform: translateY(-2px);
-      box-shadow: 0 0 34px rgba(239, 163, 188, 0.39), 0 12px 26px rgba(11, 5, 15, 0.27);
+      box-shadow: 0 0 34px rgba(114, 195, 255, 0.46), 0 12px 26px rgba(4, 11, 22, 0.32);
     }
 
     .memory-trigger:focus-visible, .play-prompt:focus-visible {
-      outline: 3px solid #fff3e7;
+      outline: 3px solid #e8f6ff;
       outline-offset: 4px;
     }
 
@@ -440,7 +459,7 @@
       width: 100%;
       margin: 43px auto 0;
       padding-top: 31px;
-      border-top: 1px solid rgba(255, 226, 235, 0.16);
+      border-top: 1px solid rgba(195, 225, 255, 0.2);
       animation: arrive 650ms ease both;
       scroll-margin-top: 24px;
     }
@@ -469,8 +488,8 @@
       padding: 11px 11px 37px;
       transform: rotate(-3deg);
       border-radius: 4px;
-      background: #fffaf3;
-      box-shadow: 0 18px 40px rgba(7, 3, 11, 0.3);
+      background: #f5faff;
+      box-shadow: 0 18px 40px rgba(3, 10, 20, 0.32);
       transition: transform 240ms ease;
     }
 
@@ -480,8 +499,8 @@
       display: block;
       width: 100%;
       aspect-ratio: 4 / 5;
-      background: #dfc5cc;
-      color: #704b5a;
+      background: #c6def2;
+      color: #385c7e;
       object-fit: cover;
     }
 
@@ -495,7 +514,7 @@
 
     .gallery-counter {
       min-width: 58px;
-      color: rgba(255, 240, 240, 0.73);
+      color: rgba(232, 244, 255, 0.78);
       font-size: 0.72rem;
       font-variant-numeric: tabular-nums;
       text-align: center;
@@ -510,7 +529,7 @@
       padding: 15px max(16px, calc((100% - min(78vw, 290px)) / 2)) 24px;
       scroll-behavior: smooth;
       scroll-snap-type: x mandatory;
-      scrollbar-color: rgba(243, 184, 197, 0.5) transparent;
+      scrollbar-color: rgba(125, 200, 255, 0.55) transparent;
       scrollbar-width: thin;
       -webkit-overflow-scrolling: touch;
     }
@@ -519,7 +538,7 @@
 
     .gallery-empty {
       margin: 8px 0 0;
-      color: rgba(255, 233, 237, 0.68);
+      color: rgba(219, 237, 255, 0.72);
       font-family: var(--font-bn);
       text-align: center;
     }
@@ -527,13 +546,13 @@
     .social-video-section {
       margin: 42px auto 0;
       padding-top: 30px;
-      border-top: 1px solid rgba(255, 226, 235, 0.16);
+      border-top: 1px solid rgba(195, 225, 255, 0.2);
     }
 
     .social-video-intro {
       max-width: 580px;
       margin: 10px auto 20px;
-      color: rgba(255, 243, 231, 0.82);
+      color: rgba(234, 245, 255, 0.86);
       font-size: 1rem;
       text-align: center;
     }
@@ -573,7 +592,7 @@
       flex: 0 0 auto;
       min-height: 36px;
       padding: 7px 13px;
-      border: 1px solid rgba(255, 226, 235, 0.23);
+      border: 1px solid rgba(195, 225, 255, 0.23);
       border-radius: 999px;
       color: rgba(255, 243, 231, 0.8);
       background: rgba(255, 247, 247, 0.07);
@@ -582,8 +601,8 @@
     }
 
     .social-platform.is-active {
-      border-color: rgba(255, 209, 217, 0.7);
-      color: #351e30;
+      border-color: rgba(148, 212, 255, 0.8);
+      color: #102640;
       background: var(--rose-bright);
     }
 
@@ -594,23 +613,23 @@
 
     .social-video-frame {
       overflow: hidden;
-      border: 1px solid rgba(255, 226, 235, 0.18);
+      border: 1px solid rgba(195, 225, 255, 0.2);
       border-radius: 16px;
-      background: #100d14;
+      background: #091321;
     }
 
     .social-video-frame video {
       display: block;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #100d14;
+      background: #091321;
       object-fit: contain;
     }
 
     .social-video-status {
       min-height: 1.5em;
       margin: 12px 0 0;
-      color: rgba(255, 233, 237, 0.7);
+      color: rgba(220, 237, 255, 0.76);
       font-family: var(--font-bn);
       font-size: 0.85rem;
       text-align: center;
@@ -622,7 +641,7 @@
       border: 1px solid var(--glass-border);
       border-radius: 20px;
       background: var(--glass);
-      box-shadow: 0 18px 44px rgba(8, 4, 13, 0.17);
+      box-shadow: 0 18px 44px rgba(3, 10, 20, 0.2);
       backdrop-filter: blur(15px);
       -webkit-backdrop-filter: blur(15px);
       text-align: left;
@@ -636,7 +655,7 @@
 
     .polaroid figcaption {
       margin-top: 10px;
-      color: #6a4554;
+      color: #46627a;
       font-family: var(--font-display);
       font-size: 0.91rem;
       font-style: italic;
@@ -644,7 +663,7 @@
     }
 
     .footer-note {
-      color: rgba(255, 233, 237, 0.42);
+      color: rgba(205, 228, 250, 0.52);
       font-size: 0.62rem;
       letter-spacing: 0.08em;
       text-align: center;
@@ -660,6 +679,13 @@
       .memory-section { margin-top: 35px; }
       .video-nav { gap: 6px; }
       .part-pill { padding-inline: 10px; }
+      .ambient-photo { width: 145px; opacity: 0.14; filter: blur(2px) saturate(0.78) brightness(0.78); }
+      .ambient-photo-1 { top: 5%; left: -48px; }
+      .ambient-photo-2 { top: 20%; right: -48px; }
+      .ambient-photo-3 { top: 38%; left: -56px; }
+      .ambient-photo-4 { top: 54%; right: -55px; }
+      .ambient-photo-5 { bottom: 12%; left: -34px; }
+      .ambient-photo-6 { right: -30px; bottom: 1%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -675,38 +701,38 @@
 <body>
   <div class="ambient" id="ambient" aria-hidden="true"></div>
   <main class="page-shell">
-    <div class="topline">A little surprise for you</div>
+    <div class="topline">তোমার জন্য ছোট্ট এক চমক</div>
     <div class="content">
       <section class="screen countdown-screen" id="countdownScreen" aria-labelledby="countdownTitle">
-        <p class="eyebrow">The moment is almost here</p>
-        <h1 id="countdownTitle">A little <span>birthday magic</span><br>is on its way</h1>
+        <p class="eyebrow">বিশেষ মুহূর্ত আর অল্পক্ষণে</p>
+        <h1 id="countdownTitle">তোমার জন্য আসছে<br><span>জন্মদিনের জাদু</span></h1>
         <p class="countdown-message bn-copy">তোমার বিশেষ মুহূর্তটা শুরু হতে আর মাত্র কিছুক্ষণ বাকি...</p>
-        <div class="countdown-grid" role="timer" aria-label="Time until the birthday surprise">
-          <div class="time-card"><span class="time-value" id="days">00</span><span class="time-label">Days</span></div>
-          <div class="time-card"><span class="time-value" id="hours">00</span><span class="time-label">Hours</span></div>
-          <div class="time-card"><span class="time-value" id="minutes">00</span><span class="time-label">Minutes</span></div>
-          <div class="time-card"><span class="time-value" id="seconds">00</span><span class="time-label">Seconds</span></div>
+        <div class="countdown-grid" role="timer" aria-label="জন্মদিনের চমক আসতে বাকি">
+          <div class="time-card"><span class="time-value" id="days">০০</span><span class="time-label">দিন</span></div>
+          <div class="time-card"><span class="time-value" id="hours">০০</span><span class="time-label">ঘণ্টা</span></div>
+          <div class="time-card"><span class="time-value" id="minutes">০০</span><span class="time-label">মিনিট</span></div>
+          <div class="time-card"><span class="time-value" id="seconds">০০</span><span class="time-label">সেকেন্ড</span></div>
         </div>
-        <p class="countdown-foot">Some moments are worth waiting for.</p>
+        <p class="countdown-foot">কিছু মুহূর্তের জন্য অপেক্ষা করতেই হয়।</p>
       </section>
 
       <section class="screen reveal-screen" id="revealScreen" aria-labelledby="birthdayTitle" hidden>
-        <p class="eyebrow">Today is all about you</p>
+        <p class="eyebrow">আজকের দিনটা শুধুই তোমার</p>
         <h1 class="birthday-title" id="birthdayTitle">শুভ জন্মদিন!</h1>
         <p class="birthday-note bn-copy">তোমার প্রতিটি দিন ভরে উঠুক হাসি, ভালোবাসা আর ছোট ছোট সুন্দর মুহূর্তে। তুমি যেমন, ঠিক তেমনটাই থেকো—অসাধারণ।</p>
 
         <div class="video-frame" id="videoFrame">
-          <video id="birthdayVideo" controls playsinline preload="metadata" aria-label="Birthday video wish"></video>
-          <button class="play-prompt" id="playPrompt" type="button" aria-label="Tap to play the birthday video with sound">
+          <video id="birthdayVideo" controls playsinline preload="metadata" aria-label="জন্মদিনের শুভেচ্ছার ভিডিও"></video>
+          <button class="play-prompt" id="playPrompt" type="button" aria-label="শব্দসহ জন্মদিনের ভিডিও চালাতে চাপ দাও">
             <span class="play-icon" aria-hidden="true">▶</span>
             <span class="play-copy">ট্যাপ করে তোমার জন্য ছোট্ট একটা শুভেচ্ছা শোনো</span>
           </button>
         </div>
         <p class="video-status" id="videoStatus" role="status" aria-live="polite"></p>
-        <div class="video-nav" id="videoNav" aria-label="Birthday video playlist">
-          <button class="video-step" id="previousVideo" type="button" aria-label="Previous video">‹</button>
-          <div class="part-switcher" id="partSwitcher" aria-label="Choose a video part"></div>
-          <button class="video-step" id="nextVideo" type="button" aria-label="Next video">›</button>
+        <div class="video-nav" id="videoNav" aria-label="জন্মদিনের ভিডিও তালিকা">
+          <button class="video-step" id="previousVideo" type="button" aria-label="আগের ভিডিও">‹</button>
+          <div class="part-switcher" id="partSwitcher" aria-label="ভিডিওর পর্ব বেছে নাও"></div>
+          <button class="video-step" id="nextVideo" type="button" aria-label="পরের ভিডিও">›</button>
         </div>
 
         <button class="memory-trigger" id="memoryTrigger" type="button" aria-expanded="false" aria-controls="memorySection">
@@ -715,32 +741,32 @@
         </button>
 
         <section class="memory-section" id="memorySection" aria-labelledby="memoryHeading" hidden>
-          <h2 class="memory-heading" id="memoryHeading">Where It All Started</h2>
-          <p class="memory-subheading">Our First SMS</p>
-          <div class="chat-card" id="chatHistory" aria-label="Our first SMS memory">
+          <h2 class="memory-heading" id="memoryHeading">যেখান থেকে সবকিছুর শুরু</h2>
+          <p class="memory-subheading">আমাদের প্রথম বার্তা</p>
+          <div class="chat-card" id="chatHistory" aria-label="আমাদের প্রথম বার্তার স্মৃতি">
             <figure class="polaroid first-sms-photo" id="firstSmsPhoto">
-              <img id="firstSmsImage" alt="Our first SMS memory" loading="lazy">
+              <img id="firstSmsImage" alt="আমাদের প্রথম বার্তার স্মৃতি" loading="lazy">
               <figcaption id="firstSmsCaption"></figcaption>
             </figure>
           </div>
 
-          <h3 class="memory-heading" style="margin-top: 35px; font-size: clamp(1.35rem, 5vw, 1.9rem);">Little moments, kept forever</h3>
-          <div class="gallery-track" id="galleryTrack" aria-label="Memory photo gallery"></div>
+          <h3 class="memory-heading" style="margin-top: 35px; font-size: clamp(1.35rem, 5vw, 1.9rem);">ছোট ছোট স্মৃতি, চিরদিনের জন্য</h3>
+          <div class="gallery-track" id="galleryTrack" aria-label="স্মৃতির ছবির গ্যালারি"></div>
           <div class="gallery-controls" id="galleryControls">
             <button class="gallery-step" id="previousImage" type="button" aria-label="আগের ছবি">‹ আগের ছবি</button>
             <span class="gallery-counter" id="galleryCounter" aria-live="polite"></span>
             <button class="gallery-step" id="nextImage" type="button" aria-label="পরের ছবি">পরের ছবি ›</button>
           </div>
-          <p class="gallery-empty" id="galleryEmpty" hidden>No photos found in the media folder.</p>
+          <p class="gallery-empty" id="galleryEmpty" hidden>এখনো কোনো ছবি পাওয়া যায়নি।</p>
 
           <section class="social-video-section" aria-labelledby="socialVideoHeading">
-            <h3 class="memory-heading" id="socialVideoHeading">Our First Chapter</h3>
-            <p class="social-video-intro bn-copy">TikTok-এ ভিডিও শেয়ার আর Instagram থেকে হালকা-পাতলা SMS—এভাবেই আমাদের শুরুর প্রথম অধ্যায়টা লেখা হয়েছিল</p>
+            <h3 class="memory-heading" id="socialVideoHeading">আমাদের প্রথম অধ্যায়</h3>
+            <p class="social-video-intro bn-copy">টিকটকে ভিডিও শেয়ার আর ইনস্টাগ্রামে হালকা-পাতলা বার্তা—এভাবেই আমাদের শুরুর প্রথম অধ্যায়টা লেখা হয়েছিল</p>
             <div class="social-video-card">
-              <div class="social-platforms" id="socialPlatformSwitcher" aria-label="Choose a social video"></div>
+              <div class="social-platforms" id="socialPlatformSwitcher" aria-label="ভিডিও বেছে নাও"></div>
               <p class="social-video-caption bn-copy" id="socialVideoCaption" hidden></p>
               <div class="social-video-frame">
-                <video id="socialVideo" controls playsinline preload="metadata" aria-label="Our shared social video" hidden></video>
+                <video id="socialVideo" controls playsinline preload="metadata" aria-label="আমাদের ভাগ করে নেওয়া ভিডিও" hidden></video>
               </div>
               <p class="social-video-status" id="socialVideoStatus" role="status" aria-live="polite"></p>
             </div>
@@ -748,50 +774,50 @@
         </section>
       </section>
     </div>
-    <p class="footer-note">made with a little extra love</p>
+    <p class="footer-note">একটু বেশিই ভালোবাসা দিয়ে বানানো</p>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script>
-    // Edit all birthday details and media settings here. / জন্মদিন ও মিডিয়ার সব সেটিংস এখানে বদলান।
+    // জন্মদিন ও মিডিয়ার সব সেটিংস এখানে বদলাও।
     const CONFIG = {
-      // Local date and time; previewMode reveals the celebration immediately.
+      // স্থানীয় তারিখ ও সময়; previewMode চালু করলে চমকটি সঙ্গে সঙ্গে দেখা যাবে।
       targetDate: "2026-12-10T00:00:00",
       previewMode: true,
-      // Put numbered files inside this folder: video1.mp4, image1.jpg, etc.
+      // media/ ফোল্ডারে নম্বর অনুযায়ী ভিডিও ও ছবি রাখো।
       mediaFolder: "media/",
       firstSmsImage: "fastsms.jpeg",
       firstSmsCaption: "আমাদের প্রথম মেসেজের স্মৃতি",
       socialVideos: [
-        { platform: "TikTok", file: "tiktok.mp4", caption: "" },
-        { platform: "Instagram", file: "instragram.mp4", caption: "Instagram ID চাওয়া দিয়ে শুরু, তবে এখানে খুব বেশি কথা হয়নি; এরপর থেকেই আমাদের গল্পটা শুরু" },
-        { platform: "WhatsApp", file: "whatsapp.mp4", caption: "মাত্র ৩ দিনের আলাপে শুরু—এক ভিডিওতেও শেষ হয়নি গল্পের প্রথম অধ্যায়" },
-        { platform: "Messenger", file: "messenger.mp4" }
+        { platform: "টিকটক", file: "tiktok.mp4", caption: "" },
+        { platform: "ইনস্টাগ্রাম", file: "instragram.mp4", caption: "ইনস্টাগ্রাম আইডি চাওয়া দিয়ে শুরু, তবে এখানে খুব বেশি কথা হয়নি; এরপর থেকেই আমাদের গল্পটা শুরু" },
+        { platform: "হোয়াটসঅ্যাপ", file: "whatsapp.mp4", caption: "মাত্র ৩ দিনের আলাপে শুরু—এক ভিডিওতেও শেষ হয়নি গল্পের প্রথম অধ্যায়" },
+        { platform: "মেসেঞ্জার", file: "messenger.mp4", caption: "" }
       ],
       videoCount: 2,
       videoExtension: "mp4",
       imageCount: 18,
       imageExtension: "jpeg",
-      // Captions correspond to image1, image2, image3... in order.
+      // ছবির ক্যাপশনগুলো একই নম্বরের ছবির সঙ্গে মিলবে।
       imageCaptions: [
         "তোমার প্রথম মেসেজ, প্রথম কথা—আমাদের শুরুর গল্প",
-        "প্রথম মেসেজেই নামটা নিয়ে বেশ কনফিউজড ছিলাম—আসলেই 'Lipsy' কি না, নাকি অন্য কিছু!",
-        "প্রথমবার সাহস করে Instagram ID চাওয়ার মুহূর্ত",
+        "প্রথম মেসেজেই নামটা নিয়ে বেশ দ্বিধায় ছিলাম—আসলেই 'লিপসি' কি না, নাকি অন্য কিছু!",
+        "প্রথমবার সাহস করে ইনস্টাগ্রাম আইডি চাওয়ার মুহূর্ত",
         "ড্রেসের প্রশংসার আড়ালে তাকে একনজর দেখার সেই কিউট অজুহাত!",
-        "Instagram-এ Like আর Comment করার অনুমতি পেয়েই সাথে সাথে Request!",
+        "ইনস্টাগ্রামে পছন্দ আর মন্তব্য করার অনুমতি পেয়েই সঙ্গে সঙ্গে অনুরোধ!",
         "শাড়িতে তাকে প্রথম দেখার সেই মন ভুলানো ছবিটা",
         "সবুজ শাড়িতে একদম ভিন্ন রূপে—আর রাত ৩:৪৯-এ ঘুম উড়ে যাওয়ার মুহূর্ত!",
         "চ্যাট থেকে সোজা ফোনের ওয়ালপেপারে—তার ছবির প্রতি প্রথম ভালোবাসার প্রকাশ!",
         "চোখের মায়ায় হারিয়ে যাওয়ার সেই রাত জাগা বিশেষ মুহূর্ত",
-        "ভোর ৪:২৪-এ সেই মিষ্টি স্বীকারোক্তি—'Amr husband re ami tmi tui apne'!",
-        "ভোর ৪:২৭-এ সেই অপেক্ষার কথা—'W8 korta hobe din gulo par hobe kmna'!",
-        "মন খারাপ থাকায় আপনাকে কাছে চাওয়া—আর 'Manage koren' থেকে 'Asen' বলার সেই মুহূর্ত!",
-        "'Sotti Asben 🥺' থেকে 'Kalka sottti samne thakha dhakbo??'—প্রথম দেখার ঠিক আগের রাত!",
-        "'Kmn je hocca' থেকে শুরু করে দেখা হওয়ার ঠিক আগের সেই আবেগঘন রাতটা",
+        "ভোর ৪:২৪-এ সেই মিষ্টি স্বীকারোক্তি—'আমার স্বামী রে, আমি তোমায় তুমি, তুই, আপনি বলি'!",
+        "ভোর ৪:২৭-এ সেই অপেক্ষার কথা—'অপেক্ষা করতে হবে, দিনগুলো পার হবে কীভাবে'!",
+        "মন খারাপ থাকায় আপনাকে কাছে চাওয়া—আর 'ম্যানেজ করেন' থেকে 'আসেন' বলার সেই মুহূর্ত!",
+        "'সত্যি আসবেন 🥺' থেকে 'কালকে সত্যি সামনে থেকে দেখব??'—প্রথম দেখার ঠিক আগের রাত!",
+        "'কেমন যে হচ্ছে' থেকে শুরু করে দেখা হওয়ার ঠিক আগের সেই আবেগঘন রাতটা",
         "অবশেষে তার সাথে দেখা করার জন্য সেই জায়গায় পৌঁছে যাওয়া—সকাল ৭:১৭-এর সেই মুহূর্ত",
         "সব দূরত্ব আর অপেক্ষা পেরিয়ে হাত ধরার সেই সুন্দর স্মৃতি",
         "সন্ধ্যা ১৯:১৭-এ তার স্মৃতি নিয়ে বানানো ০:৩৯ সেকেন্ডের সেই ভিডিওটা পাঠানোর মুহূর্ত",
-        "তার সেই দুষ্টুমি ভরা বিশেষ 'কীর্তি'—আর সাথে '🤣 🤣' হাসির সেই মুহূর্ত!"
+        "তার সেই দুষ্টুমি ভরা বিশেষ 'কীর্তি'—আর সঙ্গে '🤣 🤣' হাসির সেই মুহূর্ত!"
       ]
     };
 
@@ -831,6 +857,16 @@
     function addAmbientDecor() {
       const ambient = document.getElementById("ambient");
       const symbols = ["♡", "✦", "⋆", "✧"];
+      for (let index = 1; index <= 6; index += 1) {
+        const photo = document.createElement("img");
+        photo.className = `ambient-photo ambient-photo-${index}`;
+        photo.src = `${mediaBase}/cobi${index}.${CONFIG.imageExtension}`;
+        photo.alt = "";
+        photo.loading = "eager";
+        photo.addEventListener("error", () => photo.remove(), { once: true });
+        ambient.appendChild(photo);
+      }
+
       for (let index = 0; index < 19; index += 1) {
         const element = document.createElement("span");
         element.className = "floaty";
@@ -846,9 +882,9 @@
     function celebrate() {
       if (typeof window.confetti !== "function") return;
       const defaults = { origin: { y: 0.68 }, zIndex: 5 };
-      window.confetti({ ...defaults, particleCount: 85, spread: 75, startVelocity: 38, colors: ["#ffd1d9", "#f3b8c5", "#fff3e7", "#d9a8d7"] });
+      window.confetti({ ...defaults, particleCount: 85, spread: 75, startVelocity: 38, colors: ["#bfe7ff", "#7dc8ff", "#f4f8fc", "#a9c5ff"] });
       window.setTimeout(() => {
-        window.confetti({ ...defaults, particleCount: 45, spread: 110, startVelocity: 28, colors: ["#ffd1d9", "#f3b8c5", "#fff3e7"] });
+        window.confetti({ ...defaults, particleCount: 45, spread: 110, startVelocity: 28, colors: ["#bfe7ff", "#7dc8ff", "#f4f8fc"] });
       }, 280);
     }
 
@@ -863,7 +899,7 @@
           selectVideo(0, false);
         } else {
           videoNav.hidden = true;
-          videoStatus.textContent = "media ফোল্ডারে numbered video ফাইল যোগ করুন।";
+          videoStatus.textContent = "এখনো জন্মদিনের কোনো ভিডিও যোগ করা হয়নি।";
         }
         celebrate();
       }, 520);
@@ -877,7 +913,7 @@
         return;
       }
       if (!Number.isFinite(remaining)) {
-        document.querySelector(".countdown-message").textContent = "তারিখটি ঠিকভাবে সেট করা হয়নি—CONFIG.targetDate যাচাই করুন।";
+        document.querySelector(".countdown-message").textContent = "জন্মদিনের তারিখটি ঠিকভাবে দেওয়া হয়নি।";
         return;
       }
 
@@ -890,8 +926,12 @@
       };
 
       Object.entries(values).forEach(([unit, value]) => {
-        document.getElementById(unit).textContent = String(value).padStart(2, "0");
+        document.getElementById(unit).textContent = toBengaliDigits(String(value).padStart(2, "0"));
       });
+    }
+
+    function toBengaliDigits(value) {
+      return String(value).replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[Number(digit)]);
     }
 
     function renderVideoPlaylist() {
@@ -899,7 +939,7 @@
         const button = document.createElement("button");
         button.className = "part-pill";
         button.type = "button";
-        button.textContent = `Part ${video.part}`;
+        button.textContent = `পর্ব ${toBengaliDigits(video.part)}`;
         button.setAttribute("aria-pressed", "false");
         button.addEventListener("click", () => selectVideo(index, false));
         partButtons.set(index, button);
@@ -921,7 +961,7 @@
         if (nextAvailable < 0) {
           videoFrame.classList.add("is-unavailable");
           videoNav.hidden = true;
-          videoStatus.textContent = "কোনো ভিডিও পাওয়া যায়নি। media ফোল্ডারে video1.mp4, video2.mp4… যোগ করুন।";
+          videoStatus.textContent = "জন্মদিনের কোনো ভিডিও পাওয়া যায়নি।";
           return;
         }
         videoStatus.textContent = "এই ভিডিওটি পাওয়া যায়নি—পরের ভিডিওটি দেখানো হচ্ছে।";
@@ -996,7 +1036,7 @@
         const distance = Math.abs(slide.getBoundingClientRect().left + slide.offsetWidth / 2 - (trackLeft + galleryTrack.clientWidth / 2));
         return distance < closest.distance ? { index, distance } : closest;
       }, { index: 0, distance: Infinity }).index;
-      galleryCounter.textContent = `${currentIndex + 1} / ${visibleSlides.length}`;
+      galleryCounter.textContent = `${toBengaliDigits(currentIndex + 1)} / ${toBengaliDigits(visibleSlides.length)}`;
       previousImage.disabled = currentIndex === 0;
       nextImage.disabled = currentIndex === visibleSlides.length - 1;
     }
@@ -1020,11 +1060,11 @@
         figure.className = "polaroid";
         const image = document.createElement("img");
         image.src = `${mediaBase}/image${index + 1}.${CONFIG.imageExtension}`;
-        image.alt = `Memory ${index + 1}`;
+        image.alt = `স্মৃতি ${toBengaliDigits(index + 1)}`;
         image.loading = "lazy";
         image.decoding = "async";
         const caption = document.createElement("figcaption");
-        caption.textContent = CONFIG.imageCaptions[index] || `A little moment #${index + 1}`;
+        caption.textContent = CONFIG.imageCaptions[index] || `ছোট্ট একটি মুহূর্ত ${toBengaliDigits(index + 1)}`;
         image.addEventListener("error", () => {
           figure.hidden = true;
           updateGalleryNavigation();
@@ -1059,7 +1099,7 @@
         if (activeSocialVideoIndex < 0) return;
         socialVideo.hidden = true;
         const clip = CONFIG.socialVideos[activeSocialVideoIndex];
-        socialVideoStatus.textContent = `${clip.file} চালানো যাচ্ছে না—ফাইলটি media/ ফোল্ডারে আছে কি না এবং browser-compatible MP4 কি না যাচাই করুন।`;
+        socialVideoStatus.textContent = "এই ভিডিওটি চালানো যাচ্ছে না। ফাইলটি ঠিকভাবে যোগ হয়েছে কি না, যাচাই করো।";
       });
 
       if (CONFIG.socialVideos.length > 0) selectSocialVideo(0);
@@ -1104,7 +1144,7 @@
         await birthdayVideo.play();
         playPrompt.classList.add("is-hidden");
       } catch (error) {
-        videoStatus.textContent = "ভিডিওটি চালানো যাচ্ছে না—media ফোল্ডারে numbered video ফাইলটি আছে কি না দেখুন।";
+        videoStatus.textContent = "ভিডিওটি চালানো যাচ্ছে না। ফাইলটি ঠিকভাবে যোগ হয়েছে কি না, যাচাই করো।";
       }
     });
 

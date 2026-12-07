@@ -543,6 +543,83 @@
       text-align: center;
     }
 
+    .story-section {
+      width: min(100%, 620px);
+      margin: 34px auto 0;
+      padding: 26px 18px 22px;
+      border: 1px solid rgba(148, 212, 255, 0.34);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(21, 48, 77, 0.84), rgba(11, 25, 45, 0.78));
+      box-shadow: 0 18px 44px rgba(3, 10, 20, 0.28), 0 0 30px rgba(114, 195, 255, 0.12);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+    }
+
+    .story-kicker {
+      margin: 0 0 7px;
+      color: var(--rose-bright);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .story-section .memory-heading {
+      font-family: var(--font-bn);
+      font-size: clamp(1.35rem, 5vw, 1.8rem);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .story-card {
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-top: 20px;
+      padding: 22px 18px;
+      border: 1px solid rgba(195, 225, 255, 0.2);
+      border-radius: 18px;
+      background: rgba(235, 246, 255, 0.08);
+      text-align: center;
+    }
+
+    .story-step-label {
+      margin: 0 0 9px;
+      color: var(--rose-bright);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .story-step-title {
+      margin: 0;
+      color: #f4f9ff;
+      font-size: clamp(1.05rem, 4vw, 1.3rem);
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .story-step-text {
+      margin: 10px 0 0;
+      color: rgba(234, 245, 255, 0.9);
+      font-size: 0.94rem;
+      line-height: 1.8;
+    }
+
+    .story-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .story-counter {
+      min-width: 62px;
+      color: rgba(232, 244, 255, 0.82);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
     .social-video-section {
       margin: 42px auto 0;
       padding-top: 30px;
@@ -656,10 +733,27 @@
     .polaroid figcaption {
       margin-top: 10px;
       color: #46627a;
-      font-family: var(--font-display);
-      font-size: 0.91rem;
-      font-style: italic;
+      font-family: var(--font-bn);
+      font-size: 0.84rem;
       text-align: center;
+    }
+
+    .polaroid figcaption .caption-title {
+      display: block;
+      margin-bottom: 5px;
+      color: #294e6e;
+      font-size: 0.98rem;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .polaroid figcaption .caption-text {
+      display: block;
+      font-size: 0.8rem;
+      font-style: normal;
+      line-height: 1.55;
+      text-align: left;
     }
 
     .footer-note {
@@ -759,6 +853,20 @@
           </div>
           <p class="gallery-empty" id="galleryEmpty" hidden>এখনো কোনো ছবি পাওয়া যায়নি।</p>
 
+          <section class="story-section" aria-labelledby="storyHeading">
+            <p class="story-kicker" id="storyStepLabel" aria-live="polite"></p>
+            <h3 class="memory-heading" id="storyHeading">ধাপে ধাপে আমাদের গল্প</h3>
+            <article class="story-card" aria-live="polite" aria-atomic="true">
+              <h4 class="story-step-title" id="storyStepTitle"></h4>
+              <p class="story-step-text" id="storyStepText"></p>
+            </article>
+            <div class="story-controls">
+              <button class="gallery-step" id="previousStoryStep" type="button">‹ আগের ধাপ</button>
+              <span class="story-counter" id="storyCounter"></span>
+              <button class="gallery-step" id="nextStoryStep" type="button">পরের ধাপ ›</button>
+            </div>
+          </section>
+
           <section class="social-video-section" aria-labelledby="socialVideoHeading">
             <h3 class="memory-heading" id="socialVideoHeading">আমাদের প্রথম অধ্যায়</h3>
             <p class="social-video-intro bn-copy">টিকটকে ভিডিও শেয়ার আর ইনস্টাগ্রামে হালকা-পাতলা বার্তা—এভাবেই আমাদের শুরুর প্রথম অধ্যায়টা লেখা হয়েছিল</p>
@@ -788,6 +896,7 @@
       mediaFolder: "media/",
       firstSmsImage: "fastsms.jpeg",
       firstSmsCaption: "আমাদের প্রথম মেসেজের স্মৃতি",
+      // প্রতিটি ভিডিওর ক্যাপশন এখানে লিখলে সেই ভিডিও বাছার সময় দেখা যাবে।
       socialVideos: [
         { platform: "টিকটক", file: "tiktok.mp4", caption: "" },
         { platform: "ইনস্টাগ্রাম", file: "instragram.mp4", caption: "ইনস্টাগ্রাম আইডি চাওয়া দিয়ে শুরু, তবে এখানে খুব বেশি কথা হয়নি; এরপর থেকেই আমাদের গল্পটা শুরু" },
@@ -798,7 +907,7 @@
       videoExtension: "mp4",
       imageCount: 18,
       imageExtension: "jpeg",
-      // ছবির ক্যাপশনগুলো একই নম্বরের ছবির সঙ্গে মিলবে।
+      // প্রতিটি ছবির সংক্ষিপ্ত ক্যাপশন তার ছবির নিচে দেখা যাবে।
       imageCaptions: [
         "তোমার প্রথম মেসেজ, প্রথম কথা—আমাদের শুরুর গল্প",
         "প্রথম মেসেজেই নামটা নিয়ে বেশ দ্বিধায় ছিলাম—আসলেই 'লিপসি' কি না, নাকি অন্য কিছু!",
@@ -818,6 +927,19 @@
         "সব দূরত্ব আর অপেক্ষা পেরিয়ে হাত ধরার সেই সুন্দর স্মৃতি",
         "সন্ধ্যা ১৯:১৭-এ তার স্মৃতি নিয়ে বানানো ০:৩৯ সেকেন্ডের সেই ভিডিওটা পাঠানোর মুহূর্ত",
         "তার সেই দুষ্টুমি ভরা বিশেষ 'কীর্তি'—আর সঙ্গে '🤣 🤣' হাসির সেই মুহূর্ত!"
+      ],
+      // ১০টি দীর্ঘ গল্প ছবির নিচে নয়, আলাদা ধাপে ধাপে এখানে দেখা যাবে।
+      storySteps: [
+        { title: "ছোট্ট একটি শুরু থেকে জীবনের সবচেয়ে সুন্দর অধ্যায়", text: "ছোট্ট একটা কথা বা পরিচয় থেকে যে মানুষটা এতটা আপন হয়ে যাবে, তা কখনো ভাবিনি। আজকের এই দিনটা শুধু তোমার জন্মদিন নয়, আমার জীবনে সবচেয়ে মিষ্টি একটা অনুভূতির দিন—যেখানে প্রতিটি মুহূর্তে তোমাকেই খুঁজে পাই।" },
+        { title: "তোমার হাসিতেই আমার পৃথিবী আলোকিত", text: "দিনশেষে সব ক্লান্তি ভুলে যাওয়ার জন্য তোমার একটা সাধারণ হাসিই যথেষ্ট। জন্মদিনের এই বিশেষ দিনে একটাই চাওয়া—তোমার ঠোঁটের হাসিটা যেন কখনো ম্লান না হয়, আর প্রতিটি দিনই তোমাকে ঘিরে নতুন আনন্দে ভরে উঠুক।" },
+        { title: "দূরত্ব আর অপেক্ষার মাঝেও অটুট ভালোবাসা", text: "কখনো কথায়, কখনো নীরবতায়, আবার কখনো দেখা হওয়ার সেই তীব্র অপেক্ষায়—প্রতিটি ধাপে তোমার প্রতি ভালোবাসাটা আরও গভীর হয়েছে। আজ তোমার জন্মদিনে দূরত্বের সব সীমানা ছাড়িয়ে শুধু এটুকুই বলতে চাই, তুমি আমার সবচেয়ে প্রিয় আশ্রয়।" },
+        { title: "তুমি আছো বলেই গল্পটা এত রঙিন", text: "সাধারণ দিনগুলোও তোমার উপস্থিতিতে অসাধারণ হয়ে ওঠে। আমাদের এই ছোট্ট গল্পের প্রতিটি পাতায় তোমার ছোঁয়া আছে; শুভ জন্মদিন লিপসি, এমনই থেকো—আমার সবচেয়ে সুন্দর বাস্তবতা হয়ে।" },
+        { title: "রাত জাগা কথা আর না বলা হাজারো অনুভূতি", text: "কত রাত পেরিয়ে গেছে কথায় কথায়, কত না বলা অনুভূতি জমে উঠেছে মনের কোণে। আজ তোমার জন্মদিনে সব শব্দ দিয়ে ভালোবাসা মাপা না গেলেও, প্রতিটি অনুভূতি জুড়ে যে শুধুই তুমি আছো—এটাই সবচেয়ে বড় সত্যি।" },
+        { title: "হাত ধরে এগিয়ে চলার মিষ্টি প্রতিশ্রুতি", text: "শুরুটা যেমনই হোক, যেভাবেই আমাদের গল্পটা গড়ে উঠুক—সামনের পথটাও তোমার হাত ধরেই চলতে চাই। জন্মদিনের এই শুভক্ষণে তোমার সব স্বপ্ন আর ভালো লাগাগুলো পূর্ণ হোক, আর আমি যেন সবসময় তোমার পাশে থাকতে পারি।" },
+        { title: "আমার কলিজার বিশেষ মানুষটির জন্য", text: "যাকে নিয়ে ভাবলেই মনটা ভালো হয়ে যায়, যার একটুখানি মন খারাপেও বুকের ভেতরটা কেমন যেন করে ওঠে—তুমি ঠিক তেমনই একজন। শুভ জন্মদিন আমার কলিজা, তোমার প্রতিটি দিন হোক ভালোবাসা আর শান্তিতে ভরা।" },
+        { title: "সব খুনসুটি আর মান-অভিমানের মাঝে তুমি", text: "আমাদের গল্পে যেমন আছে গভীর ভালোবাসা, তেমনি আছে মিষ্টি খুনসুটি আর হালকা মান-অভিমান। এই সবকিছু মিলিয়েই তো তুমি আমার কাছে এতটা স্পেশাল—আজ তোমার জন্মদিনে এই সুন্দর সম্পর্কটার প্রতিটি মুহূর্তকে আরও একবার উদযাপন করছি।" },
+        { title: "জন্মদিনের প্রথম প্রহরে হৃদয়ের গভীর থেকে", text: "ঘড়ির কাঁটা যখন নতুন দিনের শুরুটা জানায়, তখন আমার প্রথম প্রার্থনাটা থাকে শুধু তোমার জন্যই। সুস্থ থেকো, ভালো থেকো, আর নিজের মতো করে সুন্দর থেকো—শুভ জন্মদিন লিপসি।" },
+        { title: "আজকের দিনটা শুধুই তোমার জন্য", text: "আজকের পুরো দিনটা, প্রতিটি শুভেচ্ছা আর প্রতিটি ভালো লাগা শুধুই তোমার জন্য। তুমি জীবনে যা চাও, যা ভালোবাসো—সবকিছু যেন খুব সহজে তোমার হাতের মুঠোয় আসে; অনেক অনেক ভালোবাসা আর শুভকামনা রইল, জন্মদিনের শুভেচ্ছা।" }
       ]
     };
 
@@ -838,6 +960,12 @@
     const galleryEmpty = document.getElementById("galleryEmpty");
     const previousImage = document.getElementById("previousImage");
     const nextImage = document.getElementById("nextImage");
+    const storyStepLabel = document.getElementById("storyStepLabel");
+    const storyStepTitle = document.getElementById("storyStepTitle");
+    const storyStepText = document.getElementById("storyStepText");
+    const storyCounter = document.getElementById("storyCounter");
+    const previousStoryStep = document.getElementById("previousStoryStep");
+    const nextStoryStep = document.getElementById("nextStoryStep");
     const socialVideo = document.getElementById("socialVideo");
     const socialVideoStatus = document.getElementById("socialVideoStatus");
     const socialVideoCaption = document.getElementById("socialVideoCaption");
@@ -851,6 +979,7 @@
     const partButtons = new Map();
     let activeVideoIndex = -1;
     let activeSocialVideoIndex = -1;
+    let activeStoryIndex = 0;
     let revealed = false;
     let memoryContentRendered = false;
 
@@ -1080,6 +1209,18 @@
       window.setTimeout(updateGalleryNavigation, 100);
     }
 
+    function updateStoryStep(index) {
+      if (index < 0 || index >= CONFIG.storySteps.length) return;
+      activeStoryIndex = index;
+      const step = CONFIG.storySteps[index];
+      storyStepLabel.textContent = `গল্পের ${toBengaliDigits(index + 1)} নম্বর ধাপ`;
+      storyStepTitle.textContent = step.title;
+      storyStepText.textContent = step.text;
+      storyCounter.textContent = `${toBengaliDigits(index + 1)} / ${toBengaliDigits(CONFIG.storySteps.length)}`;
+      previousStoryStep.disabled = index === 0;
+      nextStoryStep.disabled = index === CONFIG.storySteps.length - 1;
+    }
+
     function renderSocialVideos() {
       CONFIG.socialVideos.forEach((clip, index) => {
         const button = document.createElement("button");
@@ -1154,6 +1295,9 @@
     });
 
     addAmbientDecor();
+    previousStoryStep.addEventListener("click", () => updateStoryStep(activeStoryIndex - 1));
+    nextStoryStep.addEventListener("click", () => updateStoryStep(activeStoryIndex + 1));
+    updateStoryStep(0);
     renderVideoPlaylist();
     updateCountdown();
     window.setInterval(updateCountdown, 1000);
